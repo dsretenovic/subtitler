@@ -127,7 +127,8 @@ class PlanTest(unittest.TestCase):
 
     def test_each_channel_updates_with_its_own_tool(self) -> None:
         self.assertEqual(
-            self.command(update.HOMEBREW), ["brew", "upgrade", "leduftw/tap/subtitler"]
+            self.command(update.HOMEBREW),
+            ["brew", "upgrade", "dsretenovic/tap/subtitler"],
         )
         self.assertEqual(
             self.command(update.WINGET, windows=True),
@@ -233,7 +234,7 @@ class VersionTest(unittest.TestCase):
                 self.assertIsNone(update.parse_version(text))
 
     def test_the_latest_release_comes_from_where_the_redirect_lands(self) -> None:
-        base = "https://github.com/leduftw/subtitler/releases"
+        base = "https://github.com/dsretenovic/subtitler/releases"
         self.assertEqual(update.version_from_url(f"{base}/tag/v1.4.0"), "1.4.0")
         self.assertIsNone(update.version_from_url(base))
         self.assertIsNone(update.version_from_url(""))

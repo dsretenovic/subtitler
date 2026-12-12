@@ -18,7 +18,7 @@ from . import __version__
 from .errors import UserFacingError
 
 PACKAGE = "leduftw-subtitler"
-LATEST_RELEASE = "https://github.com/leduftw/subtitler/releases/latest"
+LATEST_RELEASE = "https://github.com/dsretenovic/subtitler/releases/latest"
 INSTALLER_SH = f"{LATEST_RELEASE}/download/subtitler-installer.sh"
 INSTALLER_PS1 = f"{LATEST_RELEASE}/download/subtitler-installer.ps1"
 # Where a version's WinGet manifest appears once Microsoft has accepted it.
@@ -81,7 +81,7 @@ def channel_of(path: Path, frozen: bool, environment: Path) -> str:
 def plan(channel: str, folder: Path, windows: bool) -> Plan | None:
     """What updates subtitler on this channel; nothing for a clone."""
     if channel == HOMEBREW:
-        return Plan(channel, ["brew", "upgrade", "leduftw/tap/subtitler"])
+        return Plan(channel, ["brew", "upgrade", "dsretenovic/tap/subtitler"])
     if channel == WINGET:
         return Plan(
             channel, ["winget", "upgrade", "--id", "leduftw.subtitler"], detach=True
