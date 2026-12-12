@@ -1,7 +1,7 @@
 # subtitler
 
-[![CI](https://github.com/leduftw/subtitler/actions/workflows/playbook.yml/badge.svg)](https://github.com/leduftw/subtitler/actions/workflows/playbook.yml)
-[![Latest release](https://img.shields.io/github/v/release/leduftw/subtitler)](https://github.com/leduftw/subtitler/releases/latest)
+[![CI](https://github.com/dsretenovic/subtitler/actions/workflows/playbook.yml/badge.svg)](https://github.com/dsretenovic/subtitler/actions/workflows/playbook.yml)
+[![Latest release](https://img.shields.io/github/v/release/dsretenovic/subtitler)](https://github.com/dsretenovic/subtitler/releases/latest)
 
 Subtitles for any video, in any language.
 
@@ -20,7 +20,7 @@ assembled into subtitles locally. No UI, no database, no background service.
 ## Install
 
 ```sh
-brew install leduftw/tap/subtitler   # Homebrew on macOS or Linux; brings ffmpeg along
+brew install dsretenovic/tap/subtitler   # Homebrew on macOS or Linux; brings ffmpeg along
 winget install leduftw.subtitler     # Windows
 uv tool install leduftw-subtitler    # PyPI, with Python 3.10 or newer
 ```
@@ -36,11 +36,11 @@ Or use the one-line installer, which picks the build for your machine, checks it
 against the release's `SHA256SUMS` and installs it without `sudo`:
 
 ```sh
-curl -fsSL https://github.com/leduftw/subtitler/releases/latest/download/subtitler-installer.sh | sh
+curl -fsSL https://github.com/dsretenovic/subtitler/releases/latest/download/subtitler-installer.sh | sh
 ```
 
 ```powershell
-irm https://github.com/leduftw/subtitler/releases/latest/download/subtitler-installer.ps1 | iex
+irm https://github.com/dsretenovic/subtitler/releases/latest/download/subtitler-installer.ps1 | iex
 ```
 
 Set `SUBTITLER_VERSION` to install a specific version or `SUBTITLER_INSTALL_DIR` to
@@ -50,7 +50,7 @@ line to add.
 Every release also ships standalone programs for macOS, Linux and Windows, each for
 both Arm and Intel/AMD chips, with stable names such as `subtitler-macos-arm64.zip`.
 They carry their own Python. Grab the archive for your platform from the
-[latest release](https://github.com/leduftw/subtitler/releases/latest), extract it,
+[latest release](https://github.com/dsretenovic/subtitler/releases/latest), extract it,
 and run `subtitler`, keeping the `subtitler-runtime-<version>` folder beside it. macOS
 checks a new program the first time it runs, which takes a couple of seconds once.
 If macOS Gatekeeper blocks a browser-downloaded program, clear the quarantine flag in
@@ -66,7 +66,7 @@ the extracted folder with `xattr -dr com.apple.quarantine .`.
 ### Updating
 
 `subtitler update` (or `upgrade`) checks for a newer release and installs it the same
-way subtitler was installed: `brew upgrade leduftw/tap/subtitler` for Homebrew,
+way subtitler was installed: `brew upgrade dsretenovic/tap/subtitler` for Homebrew,
 `winget upgrade --id leduftw.subtitler` for WinGet, `uv tool upgrade`, `pipx upgrade`
 or `pip install --upgrade` for PyPI, and the one-line installer again, into the same
 folder, for everything else. A new version reaches WinGet only after Microsoft's
@@ -78,7 +78,7 @@ A clone isn't updated this way; use `git pull` instead.
 With Python 3.10 or newer, no install step and no dependencies:
 
 ```sh
-git clone https://github.com/leduftw/subtitler.git
+git clone https://github.com/dsretenovic/subtitler.git
 cd subtitler
 ./subtitler --help
 ```
@@ -404,8 +404,8 @@ neither do its tests:
 python3 -m unittest discover tests
 ```
 
-See [docs/system.md](https://github.com/leduftw/subtitler/blob/main/docs/system.md) for the architecture and implementation details.
+See [docs/system.md](https://github.com/dsretenovic/subtitler/blob/main/docs/system.md) for the architecture and implementation details.
 
 ## License
 
-[MIT](https://github.com/leduftw/subtitler/blob/main/LICENSE)
+[MIT](https://github.com/dsretenovic/subtitler/blob/main/LICENSE)

@@ -9,7 +9,7 @@ describes along its bottom edge.
 
 ## What it describes
 
-The deck describes the code in [source PR #32](https://github.com/leduftw/subtitler/pull/32),
+The deck describes the code in [source PR #32](https://github.com/dsretenovic/subtitler/pull/32),
 named on its cover and its last slide. The pull request's head remains fetchable
 after a squash merge. To see what has changed since then:
 

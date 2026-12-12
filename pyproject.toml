@@ -14,7 +14,7 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/leduftw/subtitler"
+Homepage = "https://github.com/dsretenovic/subtitler"
 
 [project.scripts]
 subtitler = "subtitler.cli:main"
