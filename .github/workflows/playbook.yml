@@ -1,5 +1,5 @@
-# Managed by leduftw/playbook v1. Change it there, not here:
-# https://github.com/leduftw/playbook
+# Managed by dsretenovic/playbook v1. Change it there, not here:
+# https://github.com/dsretenovic/playbook
 name: CI
 
 on:
@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   playbook:
-    uses: leduftw/playbook/.github/workflows/pipeline.yml@v1
+    uses: dsretenovic/playbook/.github/workflows/pipeline.yml@v1
     with:
       playbook-ref: v1
     # The release jobs read the release environment's secrets (the tap deploy
@@ -42,7 +42,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: leduftw/playbook/.github/actions/registry@v1
+      - uses: dsretenovic/playbook/.github/actions/registry@v1
         with:
           sha: ${{ needs.playbook.outputs.sha }}
           playbook-ref: v1
