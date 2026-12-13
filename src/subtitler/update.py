@@ -17,12 +17,12 @@ from pathlib import Path
 from . import __version__
 from .errors import UserFacingError
 
-PACKAGE = "leduftw-subtitler"
+PACKAGE = "dsretenovic-subtitler"
 LATEST_RELEASE = "https://github.com/dsretenovic/subtitler/releases/latest"
 INSTALLER_SH = f"{LATEST_RELEASE}/download/subtitler-installer.sh"
 INSTALLER_PS1 = f"{LATEST_RELEASE}/download/subtitler-installer.ps1"
 # Where a version's WinGet manifest appears once Microsoft has accepted it.
-WINGET_MANIFESTS = "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/l/leduftw/subtitler"
+WINGET_MANIFESTS = "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/d/dsretenovic/subtitler"
 PYPI_RELEASES = f"https://pypi.org/pypi/{PACKAGE}"
 USER_AGENT = f"subtitler/{__version__}"
 TIMEOUT_SECONDS = 10
@@ -63,7 +63,7 @@ def channel_of(path: Path, frozen: bool, environment: Path) -> str:
         # WinGet's portable package directory keeps this identity even when
         # installed for the whole machine or under a configured portable root.
         # Neither of those roots has to contain Microsoft/WinGet.
-        package_folder = "leduftw.subtitler_microsoft.winget.source_8wekyb3d8bbwe"
+        package_folder = "dsretenovic.subtitler_microsoft.winget.source_8wekyb3d8bbwe"
         if package_folder in text.lower().split("/")[:-1]:
             return WINGET
         return INSTALLER
@@ -84,7 +84,7 @@ def plan(channel: str, folder: Path, windows: bool) -> Plan | None:
         return Plan(channel, ["brew", "upgrade", "dsretenovic/tap/subtitler"])
     if channel == WINGET:
         return Plan(
-            channel, ["winget", "upgrade", "--id", "leduftw.subtitler"], detach=True
+            channel, ["winget", "upgrade", "--id", "dsretenovic.subtitler"], detach=True
         )
     if channel == UV:
         return Plan(channel, ["uv", "tool", "upgrade", PACKAGE], detach=windows)
@@ -153,7 +153,7 @@ def published(url: str, where: str) -> bool:
 def not_there_yet(channel: str, latest: str) -> str | None:
     """Why this channel can't deliver ``latest`` yet, if it can't."""
     if channel == WINGET:
-        url = f"{WINGET_MANIFESTS}/{latest}/leduftw.subtitler.yaml"
+        url = f"{WINGET_MANIFESTS}/{latest}/dsretenovic.subtitler.yaml"
         if not published(url, f"WinGet for {latest}"):
             return (
                 f"subtitler {latest} is out, but not on WinGet yet: Microsoft reviews "

@@ -38,7 +38,7 @@ class ChannelTest(unittest.TestCase):
                 )
 
     def test_winget_keeps_subtitler_in_its_packages_folder(self) -> None:
-        package = "leduftw.subtitler_Microsoft.Winget.Source_8wekyb3d8bbwe"
+        package = "dsretenovic.subtitler_Microsoft.Winget.Source_8wekyb3d8bbwe"
         for root in (
             r"C:\Users\me\AppData\Local\Microsoft\WinGet\Packages",
             r"C:\Program Files\WinGet\Packages",
@@ -50,7 +50,7 @@ class ChannelTest(unittest.TestCase):
                 self.assertEqual(update.channel_of(path, True, NOWHERE), update.WINGET)
 
     def test_winget_identity_matches_a_whole_directory_ignoring_case(self) -> None:
-        package = "LEDUFTW.SUBTITLER_MICROSOFT.WINGET.SOURCE_8WEKYB3D8BBWE"
+        package = "DSRETENOVIC.SUBTITLER_MICROSOFT.WINGET.SOURCE_8WEKYB3D8BBWE"
         self.assertEqual(
             update.channel_of(
                 Path(f"D:/Portable/{package}/subtitler.exe"), True, NOWHERE
@@ -132,19 +132,26 @@ class PlanTest(unittest.TestCase):
         )
         self.assertEqual(
             self.command(update.WINGET, windows=True),
-            ["winget", "upgrade", "--id", "leduftw.subtitler"],
+            ["winget", "upgrade", "--id", "dsretenovic.subtitler"],
         )
         self.assertEqual(
-            self.command(update.UV), ["uv", "tool", "upgrade", "leduftw-subtitler"]
+            self.command(update.UV), ["uv", "tool", "upgrade", "dsretenovic-subtitler"]
         )
         self.assertEqual(
-            self.command(update.PIPX), ["pipx", "upgrade", "leduftw-subtitler"]
+            self.command(update.PIPX), ["pipx", "upgrade", "dsretenovic-subtitler"]
         )
 
     def test_pip_upgrades_the_python_running_subtitler(self) -> None:
         self.assertEqual(
             self.command(update.PIP),
-            [sys.executable, "-m", "pip", "install", "--upgrade", "leduftw-subtitler"],
+            [
+                sys.executable,
+                "-m",
+                "pip",
+                "install",
+                "--upgrade",
+                "dsretenovic-subtitler",
+            ],
         )
 
     def test_nothing_updates_a_clone(self) -> None:
