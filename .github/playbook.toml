@@ -8,9 +8,10 @@ stack = "python"
 [release]
 stack = "python"
 # WinGet is out until Microsoft accepts subtitler's first submission,
-# dsretenovic.subtitler 1.0.0 in microsoft/winget-pkgs#468156. A release after
-# 1.0.0 can't pass its checks before that. Then put "winget" back after
-# "homebrew" and run: gh workflow run playbook.yml --ref main
+# dsretenovic.subtitler 1.1.1 in microsoft/winget-pkgs#468156. A release can't
+# pass its checks before the package exists. Then put "winget" back after
+# "homebrew", and if a release newer than 1.1.1 is out by then, run:
+# gh workflow run playbook.yml --ref main
 channels = ["homebrew", "installers", "pypi"]
 
 [release.smoke]
