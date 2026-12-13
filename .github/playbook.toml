@@ -7,9 +7,11 @@ stack = "python"
 
 [release]
 stack = "python"
-# WinGet is out until microsoft/winget-pkgs#468156 is merged, because a release
-# after 1.0.0 can't pass its checks before that. Then put "winget" back after
-# "homebrew" and run: gh workflow run playbook.yml --ref main
+# WinGet is out until Microsoft accepts subtitler's first submission,
+# microsoft/winget-pkgs#468156, which moves from leduftw.subtitler to
+# dsretenovic.subtitler. A release after 1.0.0 can't pass its checks before that.
+# Then put "winget" back after "homebrew" and run:
+# gh workflow run playbook.yml --ref main
 channels = ["homebrew", "installers", "pypi"]
 
 [release.smoke]
@@ -27,10 +29,6 @@ desc = "Subtitles for any video, in any language"
 macos-dependencies = ["ffmpeg"]
 linux-dependencies = ["ffmpeg"]
 install = ['doc.install "LICENSE", "README.md", "PYTHON-LICENSE.txt", "PYTHON-THIRD-PARTY-NOTICES.txt"']
-
-# The ID subtitler's first WinGet submission uses.
-[release.winget]
-id = "leduftw.subtitler"
 
 [release.installer]
 notes = ["subtitler also needs ffmpeg and an API key: https://github.com/dsretenovic/subtitler#install"]

@@ -243,7 +243,7 @@ WER measures transcript words on those benchmark recordings, not subtitle timing
 Releases follow [dsretenovic/playbook](https://github.com/dsretenovic/playbook): `playbook release` opens a PR that sets the version in `pyproject.toml` and `__version__`, and landing it publishes everything below. Nothing about a release is edited by hand.
 
 - **Standalone programs** for macOS, Linux and Windows, each for Arm and Intel/AMD, built with PyInstaller, each a program with a `subtitler-runtime-<version>` folder of Python and its libraries beside it. A single file would unpack those on every start, and macOS checks each new file, which costs seconds every time; files that stay put are checked once. The bundler runs only in the release build, so subtitler keeps zero runtime dependencies. These programs feed Homebrew, WinGet and the one-line installers, so someone on those channels needs no Python.
-- **PyPI**, as `leduftw-subtitler`, because `subtitler` belongs to an unrelated project. There the machine's own Python runs the code. The command is `subtitler` on every channel.
+- **PyPI**, as `dsretenovic-subtitler`, because `subtitler` belongs to an unrelated project. There the machine's own Python runs the code. The command is `subtitler` on every channel.
 
 Three things follow from that:
 

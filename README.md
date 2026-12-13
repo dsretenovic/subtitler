@@ -21,13 +21,17 @@ assembled into subtitles locally. No UI, no database, no background service.
 
 ```sh
 brew install dsretenovic/tap/subtitler   # Homebrew on macOS or Linux; brings ffmpeg along
-winget install leduftw.subtitler     # Windows
-uv tool install leduftw-subtitler    # PyPI, with Python 3.10 or newer
+winget install dsretenovic.subtitler     # Windows
+uv tool install dsretenovic-subtitler    # PyPI, with Python 3.10 or newer
 ```
 
-`pipx install leduftw-subtitler` and `pip install leduftw-subtitler` work too. On
-PyPI the package has a longer name because `subtitler` belongs to an unrelated
-project; the command is `subtitler` either way.
+`pipx install dsretenovic-subtitler` and `pip install dsretenovic-subtitler` work
+too. On PyPI the package has a longer name because `subtitler` belongs to an
+unrelated project; the command is `subtitler` either way. Until 1.1.0 it was
+`leduftw-subtitler`, which gets no new versions. Both install the `subtitler`
+command, so remove the old one first, with the tool that installed it
+(`uv tool uninstall leduftw-subtitler`, `pipx uninstall leduftw-subtitler` or
+`pip uninstall leduftw-subtitler`), then install the new name.
 
 Each release is submitted to Microsoft's moderated WinGet repository, so a new
 version can take a while to appear there.
@@ -67,7 +71,7 @@ the extracted folder with `xattr -dr com.apple.quarantine .`.
 
 `subtitler update` (or `upgrade`) checks for a newer release and installs it the same
 way subtitler was installed: `brew upgrade dsretenovic/tap/subtitler` for Homebrew,
-`winget upgrade --id leduftw.subtitler` for WinGet, `uv tool upgrade`, `pipx upgrade`
+`winget upgrade --id dsretenovic.subtitler` for WinGet, `uv tool upgrade`, `pipx upgrade`
 or `pip install --upgrade` for PyPI, and the one-line installer again, into the same
 folder, for everything else. A new version reaches WinGet only after Microsoft's
 review, so until it does, `subtitler update` says the release isn't on WinGet yet.
